@@ -1,0 +1,45 @@
+.celula{max-width:520px;margin:0 auto;padding:0 16px 40px}
+.celula header{padding:18px 4px 6px}
+.celula h1{font:400 34px/1.05 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--amarelo)}
+.celula header p{margin-top:8px;font-size:16px}
+.tela{position:relative;height:min(52svh,520px);min-height:300px;margin:0 -16px;overflow:hidden}
+.desenho{position:absolute;inset:0}
+.desenho canvas{display:block;outline:none;-webkit-tap-highlight-color:transparent}
+.rotulo{position:absolute;left:0;top:0;padding:5px 10px;border:3px solid var(--tinta);border-radius:9px;background:#fff;color:var(--tinta);font-weight:700;font-size:14px;white-space:nowrap;pointer-events:none}
+.dica,.sem{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:#c9c0ee;pointer-events:none}
+.dica{bottom:2px}
+.sem{top:40%;padding:0 30px;font-size:15px}
+.celula nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.celula nav button{display:flex;align-items:center;gap:7px;width:auto;height:40px;margin:0;padding:0 12px;border:2px solid #4b3d99;border-radius:20px;background:#2B1E6B;color:#fff;font:700 14px Inter,system-ui,sans-serif;text-transform:none}
+.celula nav button[aria-pressed="true"]{border-color:var(--amarelo);background:var(--amarelo);color:var(--tinta)}
+.celula i{display:inline-block;width:12px;height:12px;flex:none;border-radius:50%;border:2px solid var(--tinta)}
+.painel{margin-top:22px}
+.vazio{text-align:center;color:#c9c0ee}
+.painel h2{display:flex;align-items:center;gap:10px;font-size:28px}
+.painel h2 i{width:20px;height:20px}
+.painel article>p{margin-top:10px}
+.questao{margin-top:18px;padding:16px 14px;border:4px solid var(--tinta);border-radius:14px;background:#fff;color:var(--tinta)}
+.questao>p{margin-top:8px}
+.questao .selo{margin:0;font:400 19px/1.2 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--roxo)}
+.questao .nota{font-size:13.5px;color:#4d4866}
+.questao a{color:var(--roxo);font-weight:700}
+.questao ul{list-style:none;margin-top:12px;padding:0}
+.questao li{margin-top:8px}
+.questao li button{display:flex;justify-content:flex-start;gap:10px;width:100%;height:auto;min-height:46px;margin:0;padding:10px 12px;border:2px solid #cfc9ea;border-radius:10px;background:#f6f4ff;color:var(--tinta);text-align:left;font:500 15.5px/1.35 Inter,system-ui,sans-serif;text-transform:none}
+.questao li button b{font-weight:700}
+.questao li button:disabled{opacity:1;cursor:default}
+.questao li button.certa{border-color:#14803c;background:#d7f7df}
+.questao li button.errada{border-color:#c0362c;background:#ffe0dc}
+.questao li button.apagada{color:#6b6780}
+.resposta{margin-top:14px;padding:12px;border-radius:10px;background:var(--amarelo)}
+.celula button.link{display:inline;width:auto;height:auto;margin:6px 0 0;padding:0;border:0;background:none;color:var(--tinta);font:700 14px Inter,system-ui,sans-serif;text-transform:none;text-decoration:underline}
+.celula button.outra{margin-top:12px;height:50px;font-size:19px}
+.celula footer{display:block;margin-top:34px;font-size:13.5px;color:#d9d2f5}
+.celula footer p{margin-top:12px}
+.celula footer .marca{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media (min-width:900px){
+  .celula{max-width:1180px}
+  .corpo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:32px;align-items:start}
+  .palco{position:sticky;top:0;padding-bottom:12px}
+  .tela{height:min(calc(100vh - 130px),680px);margin:0}
+}

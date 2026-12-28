@@ -15,3 +15,6 @@ Nunca coloque o CSV no git.
 A página é gerada no build; o PDF, as imagens e as letras ficam no cache da Vercel.
 
 A licença da revista e da arte: todos os direitos reservados.
+
+## A célula em 3D (`/celula`)
+Questões e explicações em `app/celula/partes.js`, o desenho em `app/celula/cena.js`. Só entra questão com a letra conferida na prova e no gabarito oficiais do Inep, contada com as nossas palavras.
