@@ -1,0 +1,57 @@
+body:has(.jogo){background:#07041a;overflow:hidden}
+.jogo{position:relative;max-width:520px;height:100svh;margin:0 auto;overflow:hidden;background:#150c3d}
+@media (min-width:600px){.jogo{box-shadow:0 0 0 1px #3a2b80,0 30px 90px #000a}}
+.jogo .palco{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.jogo canvas{display:block}
+.jogo .corte{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 38%,#fff8dc,#8f6bff 45%,#150c3d 80%);opacity:0;animation:corte .6s ease-out}
+.jogo[data-cena="queda"] .corte,.jogo[data-cena="pulo"] .corte{animation-duration:.35s}
+@keyframes corte{from{opacity:.95}to{opacity:0}}
+.jogo .topo{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 14px 18px;background:linear-gradient(#07041acc,#07041a00);pointer-events:none}
+.jogo .topo ol{display:flex;gap:4px;list-style:none;padding:0}
+.jogo .topo li{flex:1;height:4px;border-radius:2px;background:#ffffff26}
+.jogo .topo li.feita{background:var(--amarelo);box-shadow:0 0 8px #ffd23f99}
+.jogo .topo div{display:flex;align-items:center;gap:10px;margin-top:10px}
+.jogo .fase{margin-right:auto;font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 2px 12px #000}
+.jogo .claroes{display:flex;gap:5px}
+.jogo .claroes i{width:13px;height:13px;border-radius:50%;background:#ffffff26;transition:.3s}
+.jogo .claroes i.aceso{background:var(--amarelo);box-shadow:0 0 12px 3px #ffc421aa}
+.jogo button{display:flex;align-items:center;justify-content:center;margin:0;cursor:pointer}
+.jogo .mudo{pointer-events:auto;width:auto;height:30px;padding:0 10px;border:1px solid #ffffff3d;border-radius:15px;background:#0005;color:#fff;font:700 12px Inter,system-ui,sans-serif;text-transform:none}
+.jogo .folha,.jogo .abertura{position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));max-height:74%;overflow-y:auto;overscroll-behavior:contain}
+.jogo .folha{scrollbar-width:none;padding:16px 16px 8px;border:1px solid #ffffff2b;border-radius:22px;background:linear-gradient(180deg,#24175fd9,#140c3bf2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 18px 50px #0009,inset 0 1px #ffffff1f;animation:sobe .45s cubic-bezier(.2,.9,.3,1.15)}
+.jogo[data-cena="questao"] .folha{max-height:68%}
+@keyframes sobe{from{transform:translateY(30px);opacity:0}}
+.jogo .fala{font-weight:700;font-size:17.5px;line-height:1.4;text-align:center;text-wrap:balance;animation:sobe .35s}
+.jogo .mini{margin-top:8px;font-size:13px;color:#beb3ee;text-align:center}
+.jogo .acao{width:100%;height:56px;margin-top:14px;padding:0;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe27a,#ffbe1a);color:#2a1540;box-shadow:0 5px 0 #b86a00,0 10px 26px #ffb02055;font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;transition:transform .08s,box-shadow .08s}
+.jogo .acao:active{transform:translateY(4px);box-shadow:0 1px 0 #b86a00}
+.jogo .medidor{position:relative;height:20px;margin-bottom:14px;border-radius:10px;background:#0a0622;box-shadow:inset 0 2px 6px #000,0 0 0 1px #ffffff24;overflow:hidden}
+.jogo .medidor span{position:absolute;inset:0;transform-origin:left;transform:scaleX(.02);background:linear-gradient(90deg,#7b5cff,#ff5d52 55%,#ffc421)}
+.jogo .medidor b{position:absolute;top:0;bottom:0;left:55%;width:30%;border:3px solid #6dffa0;border-radius:8px;background:#6dffa02e;box-shadow:0 0 14px #6dffa0}
+.jogo .genio{padding:16px;border-radius:16px;background:linear-gradient(180deg,#fff1b0,#ffd23f);color:#2a1540;font-weight:700;font-size:18px;line-height:1.4;text-align:center;box-shadow:0 0 34px #ffc42155;animation:sobe .35s}
+.jogo .questao .selo{font:400 18px/1.25 Anton,Impact,sans-serif;text-transform:uppercase;color:var(--amarelo)}
+.jogo .questao p{margin-top:7px;font-size:16px}
+.jogo .questao button{justify-content:flex-start;gap:12px;width:100%;min-height:48px;height:auto;margin-top:8px;padding:10px 12px;border:1px solid #ffffff2e;border-radius:13px;background:#ffffff0f;color:#fff;text-align:left;font:500 15.5px/1.35 Inter,system-ui,sans-serif;text-transform:none}
+.jogo .questao button b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff24}
+.jogo .questao button.certa{border-color:#6dffa0;background:#14803c}
+.jogo .questao button.errada{border-color:#ff8a80;background:#8f2a24}
+.jogo .questao button:disabled{cursor:default}
+.jogo .questao .resposta{margin-top:12px;padding:12px 14px 16px;border-radius:14px;background:#ffffff14}
+.jogo .questao .resposta .acao{justify-content:center;margin-top:12px;border:0;background:linear-gradient(180deg,#ffe27a,#ffbe1a);color:#2a1540;height:52px;font:400 20px/1 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center}
+.jogo .questao .nota{font-size:12.5px;color:#beb3ee}
+.jogo .sais{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.jogo .sais button{gap:8px;width:auto;height:42px;padding:0 14px;border:1px solid var(--c);border-radius:21px;background:#ffffff0d;color:#fff;font:700 14px Inter,system-ui,sans-serif;text-transform:none}
+.jogo .sais i{width:13px;height:13px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.jogo .sais button[aria-pressed="true"]{background:#ffffff2e;box-shadow:0 0 16px var(--c)}
+.jogo details{margin-top:8px;font-size:12px;color:#beb3ee;text-align:center}
+.jogo summary{padding:6px 0;color:#beb3ee;font-weight:500}
+.jogo table{width:100%;margin-top:4px;border-collapse:collapse;text-align:left}
+.jogo td{padding:5px 4px;border-top:1px solid #ffffff22;vertical-align:top}
+.jogo .abertura{text-align:center;padding:34px 12px 8px;background:linear-gradient(#10092f00,#10092fd9 22%)}
+.jogo .abertura .marca{font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#beb3ee}
+.jogo .abertura h1{margin-top:8px;font:400 clamp(44px,13vw,62px)/1.02 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 4px 30px #000}
+.jogo .abertura h1 em{font-style:normal;color:var(--amarelo);text-shadow:0 0 34px #ffb020aa}
+.jogo .abertura p{margin-top:10px;text-wrap:balance}
+.jogo .abertura .mini{margin-top:14px}
+@media (max-height:700px){.jogo .abertura h1{font-size:40px}.jogo .fala{font-size:16px}.jogo details{display:none}}
+@media (prefers-reduced-motion:reduce){.jogo .corte,.jogo .folha,.jogo .fala,.jogo .genio{animation:none}}

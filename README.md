@@ -18,3 +18,6 @@ A licença da revista e da arte: todos os direitos reservados.
 
 ## A célula em 3D (`/celula`)
 Questões e explicações em `app/celula/partes.js`, o desenho em `app/celula/cena.js`. Só entra questão com a letra conferida na prova e no gabarito oficiais do Inep, contada com as nossas palavras.
+
+## O jogo "Quem pintou o fogo?" (`/game/quem-pintou-o-fogo`)
+Um jogo por questão, cada um no seu caminho. O estado do jogo e os textos ficam em `app/game/quem-pintou-o-fogo/jogo.js`, o mundo 3D em `mundo.js` e `pecas.js`, o som em `som.js`. A questão segue a mesma regra da célula: letra conferida na prova e no gabarito oficiais do Inep.
